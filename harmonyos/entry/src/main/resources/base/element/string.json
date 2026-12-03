@@ -1,0 +1,11 @@
+{
+  "strings": [
+    { "name": "module_desc", "value": "Remote Agent WebView Shell" },
+    { "name": "EntryAbility_desc", "value": "Remote Agent 控制台" },
+    { "name": "EntryAbility_label", "value": "Remote Agent" },
+    { "name": "url_hint", "value": "http://192.168.3.10:8765" },
+    { "name": "open", "value": "打开" },
+    { "name": "reload", "value": "刷新" },
+    { "name": "back", "value": "返回" }
+  ]
+}

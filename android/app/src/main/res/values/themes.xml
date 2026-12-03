@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.RemoteAgent" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0b0f14</item>
+        <item name="android:statusBarColor">#0b0f14</item>
+        <item name="android:navigationBarColor">#0b0f14</item>
+        <item name="android:colorPrimary">#0b0f14</item>
+        <item name="android:colorAccent">#3b82f6</item>
+    </style>
+</resources>

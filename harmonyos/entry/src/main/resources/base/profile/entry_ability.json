@@ -1,0 +1,16 @@
+{
+  "colorMode": "dark",
+  "description": "EntryAbility",
+  "name": "EntryAbility",
+  "type": "page",
+  "window": {
+    "layout": "auto",
+    "orientation": "portrait",
+    "systemBarProperties": {
+      "isStatusBarLightIcon": false,
+      "statusBarColor": "#0b0f14",
+      "navigationBarColor": "#0b0f14",
+      "isNavigationBarLightIcon": false
+    }
+  }
+}

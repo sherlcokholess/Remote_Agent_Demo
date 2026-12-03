@@ -3,3 +3,12 @@ dist/
 *.tsbuildinfo
 server/data/
 .DS_Store
+
+# build artifacts
+android/build/
+harmonyos/.toolchain/
+harmonyos/entry/build/
+harmonyos/build/
+harmonyos/.hvigor/
+*.hap
+*.keystore
