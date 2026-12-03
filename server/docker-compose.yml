@@ -1,0 +1,16 @@
+services:
+  gateway:
+    build: .
+    container_name: opencode-gateway
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      GATEWAY_PIN: ${GATEWAY_PIN:-8888}
+      OPENCODE_URL: http://127.0.0.1:4096
+      DATA_DIR: /app/data
+      STATIC_DIR: /app/static
+      GATEWAY_HOST: 0.0.0.0
+      GATEWAY_PORT: "8765"
+    volumes:
+      - ./data:/app/data
+      - ../web/dist:/app/static:ro

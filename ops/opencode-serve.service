@@ -1,0 +1,16 @@
+[Unit]
+Description=OpenCode headless server (127.0.0.1:4096)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/home/gao/.opencode/bin/opencode serve --port 4096 --hostname 127.0.0.1
+Restart=always
+RestartSec=3
+Environment=HOME=/home/gao
+Environment=XDG_CONFIG_HOME=/home/gao/.config
+Environment=XDG_DATA_HOME=/home/gao/.local/share
+WorkingDirectory=/home/gao
+
+[Install]
+WantedBy=default.target
