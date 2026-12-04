@@ -1,6 +1,7 @@
 import { common } from '@kit.AbilityKit';
 import { preferences } from '@kit.ArkData';
-import { webview } from '@kit.WebKit';
+import { webview } from '@kit.ArkWeb';
+import { hilog } from '@kit.PerformanceAnalysisKit';
 
 const PREFS_NAME = 'remote_agent';
 const KEY_URL = 'base_url';
@@ -153,14 +154,14 @@ struct Index {
         .width('100%')
         .layoutWeight(1)
         .darkMode(WebDarkMode.On)
-        .enableJavaScript(true)
-        .domStorageEnabled(true)
-        .fileAccessEnabled(false)
-        .mixedMode(WebMixedMode.All)
-        .onPageEnd((event) => {
+        .javaScriptAccess(true)
+        .domStorageAccess(true)
+        .fileAccess(false)
+        .mixedMode(MixedMode.All)
+        .onPageEnd((event: OnPageEndEvent) => {
           hilog.info(0x0000, 'RemoteAgent', 'page end: %{public}s', event.url);
         })
-        .onErrorReceive((event) => {
+        .onErrorReceive((event: OnErrorReceiveEvent) => {
           hilog.error(0x0000, 'RemoteAgent', 'web error: %{public}s', JSON.stringify(event));
         })
     }

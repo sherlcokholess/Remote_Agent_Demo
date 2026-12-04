@@ -3,6 +3,30 @@ import { Part } from '../api';
 import { useStore } from '../store';
 import Markdown from '../components/Markdown';
 
+function ToolPart({ part, k }: { part: Part; k: number }) {
+  const [open, setOpen] = useState(false);
+  const name = part.name || part.tool || 'tool';
+  const title = part.state?.title || part.title || '';
+  const status = part.state?.status || part.status || '';
+  const raw = part.state?.output;
+  const out = raw == null || raw === '' ? '' : String(raw);
+  const statusIcon =
+    status === 'completed' ? '✓' : status === 'running' || status === 'pending' ? '⋯' : status ? status : '';
+  return (
+    <div key={k} className={`part tool${open ? ' open' : ''}`}>
+      <button type="button" className="tool-head" onClick={() => setOpen((v) => !v)}>
+        <span className="tool-line">
+          🔧 {name}
+          {title ? ` · ${title}` : ''}
+          {statusIcon ? ` ${statusIcon}` : ''}
+          {out ? <span className="tool-hint">{open ? '▾ 收起' : `▸ 输出 ${out.length} 字`}</span> : ''}
+        </span>
+      </button>
+      {open && out ? <div className="tool-out">{out.slice(0, 4000)}</div> : null}
+    </div>
+  );
+}
+
 function renderPart(part: Part, key: number) {
   switch (part.type) {
     case 'text':
@@ -15,16 +39,7 @@ function renderPart(part: Part, key: number) {
       return null;
     case 'tool':
     case 'tool_use':
-      return (
-        <div key={key} className="part tool">
-          🔧 {part.name || part.tool || 'tool'}
-          {part.state?.title ? ` · ${part.state.title}` : ''}
-          {part.state?.status ? ` [${part.state.status}]` : ''}
-          {part.state?.output ? (
-            <div className="tool-out">{String(part.state.output).slice(0, 2000)}</div>
-          ) : null}
-        </div>
-      );
+      return <ToolPart part={part} k={key} />;
     case 'file':
       return (
         <div key={key} className="part file-part">

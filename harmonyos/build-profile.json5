@@ -4,10 +4,9 @@
     "products": [
       {
         "name": "default",
-        "compileSdkVersion": 12,
-        "compatibleSdkVersion": 12,
-        "targetSdkVersion": 12,
-        "buildMode": ["debug"]
+        "compileSdkVersion": "26.0.0",
+        "compatibleSdkVersion": "26.0.0",
+        "targetSdkVersion": "26.0.0"
       }
     ],
     "buildModeSet": [
@@ -15,15 +14,16 @@
       { "name": "release" }
     ]
   },
-  "buildOption": {
-    "arkOptions": {
-      "obfuscation": {
-        "ruleOptions": {
-          "enable": false,
-          "files": ["./obfuscation-rules.txt"]
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": ["default"]
         }
-      }
+      ]
     }
-  },
-  "buildMode": "debug"
+  ]
 }

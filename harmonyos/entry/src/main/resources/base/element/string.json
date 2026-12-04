@@ -1,5 +1,5 @@
 {
-  "strings": [
+  "string": [
     { "name": "module_desc", "value": "Remote Agent WebView Shell" },
     { "name": "EntryAbility_desc", "value": "Remote Agent 控制台" },
     { "name": "EntryAbility_label", "value": "Remote Agent" },

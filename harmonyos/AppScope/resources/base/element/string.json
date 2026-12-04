@@ -1,4 +1,5 @@
 {
-  "name": "app_name",
-  "value": "Remote Agent"
+  "string": [
+    { "name": "app_name", "value": "Remote Agent" }
+  ]
 }

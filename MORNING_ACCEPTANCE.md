@@ -39,18 +39,17 @@
 3. 浏览器访问 `http://100.99.151.52:8765`
 - 备选：HarmoTail / TailMesh（需侧载 .hap，见下）
 
-### 方案 C：原生 WebView 壳（.hap，已写好工程，工具链下载中）
+### 方案 C：原生 WebView 壳（.hap，已构建）
 - 工程：`harmonyos/`（ArkTS 全屏 Web，可改地址、刷新、返回）
-- 构建：`bash harmonyos/build-hap.sh`（依赖 Command Line Tools 解压完成）
-- 产物：`dist-hap/*.hap`
-- 安装：hdc 或 小白调试助手侧载（若未签名，用调试助手自动签名）
+- 构建：`bash harmonyos/build-hap.sh`（CLT 26.0.0 + API 26 SDK，`sdk.dir` 已配）
+- 产物：`dist-hap/entry-default-unsigned.hap`（约 121KB，**未签名**）
+- 安装：hdc 或 小白调试助手侧载（未签名，用调试助手自动签名）
 
-## 4. 鸿蒙工具链下载进度
+## 4. 鸿蒙工具链（已就绪）
 
-- 源：华为云镜像 `commandline-tools-linux-x64-5.1.0.840.zip`（约 2.0 GiB）
-- 路径：`/home/gao/tools/harmonyos/`
-- 断点续传中；完成后解压并执行 `harmonyos/build-hap.sh`
-- 校验 SHA256：`1dcefa4741dc289277560b2802040e0c45b433898d8db453d711d5376e0478f1`
+- Command Line Tools **26.0.0.461**：`/home/gao/tools/harmonyos/unzipped-26/command-line-tools`
+- SDK：`sdk/26.0.0`（ets/js/native 等组件已符号链接）
+- 构建脚本自动设置 `OHOS_BASE_SDK_HOME`、JDK 21、ohpm
 
 ## 5. 功能验收清单
 
@@ -63,6 +62,9 @@
 - [ ] 断网重连后状态自动恢复
 - [ ] 安卓 APK 安装后打开即达网关
 - [ ] 鸿蒙：PWA 可用（方案 A）；有条件再装 MeshArc 走 Tailscale
+- [x] 聊天页工具输出默认折叠（单行，点击展开，截断 4000 字）
+- [x] 网关三端可达（127.0.0.1 / 192.168.3.10 / 100.99.151.52 均 HTTP 200）
+- [x] 鸿蒙 .hap 构建成功（`dist-hap/entry-default-unsigned.hap`，未签名）
 
 ## 6. 常用命令
 

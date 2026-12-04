@@ -12,3 +12,5 @@ harmonyos/build/
 harmonyos/.hvigor/
 *.hap
 *.keystore
+harmonyos/local.properties
+harmonyos/oh_modules/
