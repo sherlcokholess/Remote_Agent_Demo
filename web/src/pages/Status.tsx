@@ -16,6 +16,8 @@ interface VcsFile {
   working?: string;
 }
 
+const PROJECT_DIR = '/home/gao/remote_agent_demo/Remote_Agent_Demo';
+
 export default function Status() {
   const { activeId, sessions, busy, todos, loadSessions, toastMsg } = useStore();
   const [vcs, setVcs] = useState<VcsInfo | null>(null);
@@ -34,21 +36,23 @@ export default function Status() {
         () => ({}) as { directory?: string },
       );
       const pathDir = pathInfo?.directory || '';
-      const dir = active?.directory || pathDir || '';
-      const qs = dir ? `?directory=${encodeURIComponent(dir)}` : '';
-      const [v, fs] = await Promise.all([
-        api<VcsInfo>(`/oc/vcs${qs}`).catch(() => null),
-        api<VcsFile[]>(`/oc/vcs/status${qs}`).catch(() => []),
-      ]);
+      const dir = active?.directory || pathDir || PROJECT_DIR;
+      const qs = `?directory=${encodeURIComponent(dir)}`;
+      let v = await api<VcsInfo>(`/oc/vcs${qs}`).catch(() => null);
+      let fs = await api<VcsFile[]>(`/oc/vcs/status${qs}`).catch(() => []);
+      if (!v?.branch && dir !== PROJECT_DIR) {
+        const pqs = `?directory=${encodeURIComponent(PROJECT_DIR)}`;
+        v = await api<VcsInfo>(`/oc/vcs${pqs}`).catch(() => v);
+        fs = await api<VcsFile[]>(`/oc/vcs/status${pqs}`).catch(() => fs);
+      }
       setVcs(v);
       setFiles(Array.isArray(fs) ? fs : []);
       setCwd(dir);
-      if (dir) {
-        const listing = await api<FileEntry[]>(
-          `/oc/file?path=&directory=${encodeURIComponent(dir)}`,
-        ).catch(() => []);
-        setTree(Array.isArray(listing) ? listing : []);
-      }
+      const treeDir = dir || PROJECT_DIR;
+      const listing = await api<FileEntry[]>(
+        `/oc/file?path=&directory=${encodeURIComponent(treeDir)}`,
+      ).catch(() => []);
+      setTree(Array.isArray(listing) ? listing : []);
       await loadSessions();
     } finally {
       setLoading(false);
