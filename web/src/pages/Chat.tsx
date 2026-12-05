@@ -3,30 +3,6 @@ import { Part } from '../api';
 import { useStore } from '../store';
 import Markdown from '../components/Markdown';
 
-function ToolPart({ part, k }: { part: Part; k: number }) {
-  const [open, setOpen] = useState(false);
-  const name = part.name || part.tool || 'tool';
-  const title = part.state?.title || part.title || '';
-  const status = part.state?.status || part.status || '';
-  const raw = part.state?.output;
-  const out = raw == null || raw === '' ? '' : String(raw);
-  const statusIcon =
-    status === 'completed' ? '✓' : status === 'running' || status === 'pending' ? '⋯' : status ? status : '';
-  return (
-    <div key={k} className={`part tool${open ? ' open' : ''}`}>
-      <button type="button" className="tool-head" onClick={() => setOpen((v) => !v)}>
-        <span className="tool-line">
-          🔧 {name}
-          {title ? ` · ${title}` : ''}
-          {statusIcon ? ` ${statusIcon}` : ''}
-          {out ? <span className="tool-hint">{open ? '▾ 收起' : `▸ 输出 ${out.length} 字`}</span> : ''}
-        </span>
-      </button>
-      {open && out ? <div className="tool-out">{out.slice(0, 4000)}</div> : null}
-    </div>
-  );
-}
-
 function renderPart(part: Part, key: number) {
   switch (part.type) {
     case 'text':
@@ -36,19 +12,11 @@ function renderPart(part: Part, key: number) {
         </div>
       );
     case 'reasoning':
-      return null;
     case 'tool':
     case 'tool_use':
-      return <ToolPart part={part} k={key} />;
     case 'file':
-      return (
-        <div key={key} className="part file-part">
-          📄 {part.path || part.title || 'file'}
-        </div>
-      );
     case 'step-start':
     case 'step-finish':
-      return <hr key={key} className="step" />;
     case 'snapshot':
     case 'patch':
     case 'agent':
@@ -56,13 +24,6 @@ function renderPart(part: Part, key: number) {
     case 'compaction':
       return null;
     default:
-      if (part.text) {
-        return (
-          <div key={key} className="part" style={{ whiteSpace: 'pre-wrap' }}>
-            {part.text}
-          </div>
-        );
-      }
       return null;
   }
 }
