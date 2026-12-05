@@ -30,19 +30,18 @@ export default function Status() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-        const [v, fs, pathInfo] = await Promise.all([
-        api<VcsInfo>('/oc/vcs').catch(() => null),
-        api<VcsFile[]>('/oc/file/status').catch(() => []),
-        api('/oc/path').catch(() => ({}) as Record<string, unknown>),
+      const pathInfo = await api<{ directory?: string }>('/oc/path').catch(
+        () => ({}) as { directory?: string },
+      );
+      const pathDir = pathInfo?.directory || '';
+      const dir = active?.directory || pathDir || '';
+      const qs = dir ? `?directory=${encodeURIComponent(dir)}` : '';
+      const [v, fs] = await Promise.all([
+        api<VcsInfo>(`/oc/vcs${qs}`).catch(() => null),
+        api<VcsFile[]>(`/oc/vcs/status${qs}`).catch(() => []),
       ]);
       setVcs(v);
       setFiles(Array.isArray(fs) ? fs : []);
-      const dir =
-        (pathInfo && typeof pathInfo === 'object' && 'directory' in pathInfo
-          ? String((pathInfo as { directory?: unknown }).directory || '')
-          : '') ||
-        active?.directory ||
-        '';
       setCwd(dir);
       if (dir) {
         const listing = await api<FileEntry[]>(

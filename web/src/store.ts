@@ -99,9 +99,11 @@ export const useStore = create<State>((set, get) => ({
   },
 
   createSession: async (directory) => {
-    const body: Record<string, unknown> = {};
-    if (directory) body.directory = directory;
-    const s = await api<Session>('/oc/session', { method: 'POST', body });
+    const dir = directory || '/home/gao/remote_agent_demo/Remote_Agent_Demo';
+    const s = await api<Session>(`/oc/session?directory=${encodeURIComponent(dir)}`, {
+      method: 'POST',
+      body: {},
+    });
     set((st) => ({ sessions: [s, ...st.sessions], activeId: s.id, messages: [], todos: [] }));
     return s;
   },

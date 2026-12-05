@@ -28,6 +28,11 @@ function renderPart(part: Part, key: number) {
   }
 }
 
+function hasVisibleContent(m: { info: { role: string }; parts: Part[] }): boolean {
+  if (m.info.role === 'user') return true;
+  return m.parts.some((p) => p.type === 'text' && !!(p.text || '').trim());
+}
+
 export default function Chat() {
   const {
     sessions,
@@ -109,12 +114,14 @@ export default function Chat() {
             开始指挥 agent 写代码
           </div>
         )}
-        {messages.map((m) => (
-          <div key={m.info.id} className={`msg ${m.info.role === 'user' ? 'user' : 'assistant'}`}>
-            {m.parts.map((p, i) => renderPart(p, i))}
-            {m.info.role === 'user' && m.parts.length === 0 && '…'}
-          </div>
-        ))}
+        {messages
+          .filter((m) => hasVisibleContent(m))
+          .map((m) => (
+            <div key={m.info.id} className={`msg ${m.info.role === 'user' ? 'user' : 'assistant'}`}>
+              {m.parts.map((p, i) => renderPart(p, i))}
+              {m.info.role === 'user' && m.parts.length === 0 && '…'}
+            </div>
+          ))}
         {busyNow && (
           <div className="msg assistant">
             <div className="typing">
