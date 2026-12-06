@@ -10,7 +10,7 @@ export default defineConfig({
       manifest: {
         name: 'OpenCode 手机控制台',
         short_name: 'OC 控制台',
-        description: '局域网控制本机 opencode agent',
+        description: '局域网 / Tailscale 控制本机 opencode agent',
         lang: 'zh-CN',
         start_url: '/',
         scope: '/',
